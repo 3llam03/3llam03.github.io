@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allam Mohamed Elhabib — Technicien IT & Développeur Full-Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10141a;
+    --panel: #1a2029;
+    --panel-alt: #212a35;
+    --border: #2b3440;
+    --text: #e7ecf0;
+    --text-dim: #8a97a6;
+    --text-faint: #5c6774;
+    --green: #5fbf8c;
+    --amber: #e8a33d;
+    --violet: #8b8fe8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:64px 64px;
+    background-attachment:fixed;
+    background-position:center;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(ellipse at top, rgba(16,20,26,0.2) 0%, var(--bg) 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+  ::selection{background:var(--green);color:#0c110e;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(16,20,26,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:940px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+  }
+  .topbar-id{color:var(--text-dim);letter-spacing:0.5px;}
+  .topbar-status{display:flex;align-items:center;gap:8px;color:var(--green);}
+  .dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,191,140,0.6);animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(95,191,140,0.55);}
+    70%{box-shadow:0 0 0 7px rgba(95,191,140,0);}
+    100%{box-shadow:0 0 0 0 rgba(95,191,140,0);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 48px;position:relative;overflow:hidden;}
+  .scanline{
+    position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg, transparent, var(--green), transparent);
+    animation:scan 3.2s ease-in-out infinite;
+    opacity:0.8;
+  }
+  @keyframes scan{
+    0%{top:0; opacity:0;}
+    8%{opacity:1;}
+    50%{top:100%; opacity:0.6;}
+    92%{opacity:1;}
+    100%{top:0; opacity:0;}
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--amber);
+    letter-spacing:2px;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:16px;height:1px;background:var(--amber);}
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px, 5.6vw, 54px);
+    line-height:1.04;
+    letter-spacing:-0.5px;
+    margin-bottom:14px;
+  }
+  .role-line{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    color:var(--text-dim);
+    margin-bottom:28px;
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+  }
+  .role-line .tag{color:var(--green);}
+  .role-line .sep{color:var(--text-faint);}
+  .role-line .tag.dev{color:var(--violet);}
+  .hero-desc{max-width:600px;color:var(--text-dim);font-size:16px;margin-bottom:34px;}
+  .hero-desc strong{color:var(--text);font-weight:500;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:3px;
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--border);
+    transition:border-color .2s, background .2s, transform .15s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--green);color:#0c1410;border-color:var(--green);font-weight:600;}
+  .btn-primary:hover{background:#70cf9c;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--text-dim);background:var(--panel);}
+
+  .uptime-strip{
+    display:flex;flex-wrap:wrap;gap:0;
+    border:1px solid var(--border);
+    border-radius:4px;
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .uptime-cell{flex:1 1 140px;padding:16px 18px;border-right:1px solid var(--border);}
+  .uptime-cell:last-child{border-right:none;}
+  .uptime-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-faint);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+  .uptime-value{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:var(--text);}
+  .uptime-value.accent{color:var(--amber);}
+  .uptime-value.violet{color:var(--violet);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:56px 0;border-top:1px solid var(--border);}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;flex-wrap:wrap;}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);}
+  .sec-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;}
+  .sec-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);margin-left:auto;letter-spacing:1px;}
+
+  /* ---------- PROFILE ---------- */
+  .profile-text{max-width:660px;color:var(--text-dim);font-size:16px;}
+  .profile-text strong{color:var(--text);font-weight:500;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-track{margin-bottom:26px;}
+  .skill-track:last-child{margin-bottom:0;}
+  .skill-track-label{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);
+    letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .skill-track-label .swatch{width:8px;height:8px;border-radius:2px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    padding:7px 12px;border:1px solid var(--border);border-radius:4px;
+    background:var(--panel);color:var(--text-dim);
+  }
+  .chip.dev{border-color:rgba(139,143,232,0.35);color:#c3c5f5;}
+  .chip.it{border-color:rgba(95,191,140,0.35);color:#a9dcc0;}
+
+  /* ---------- PROJECT / REPO CARD ---------- */
+  .repo-card{
+    border:1px solid var(--border);background:var(--panel);border-radius:6px;overflow:hidden;
+  }
+  .repo-titlebar{
+    display:flex;align-items:center;gap:8px;padding:12px 18px;
+    border-bottom:1px solid var(--border);background:var(--panel-alt);
+  }
+  .repo-titlebar .dots{display:flex;gap:6px;}
+  .repo-titlebar .dots span{width:9px;height:9px;border-radius:50%;background:var(--text-faint);opacity:0.5;}
+  .repo-path{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);margin-left:6px;}
+  .repo-body{padding:26px 28px;}
+  .repo-name{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px;}
+  .repo-tagline{color:var(--text-dim);font-size:14.5px;margin-bottom:18px;max-width:560px;}
+  .repo-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .repo-feature-list{list-style:none;color:var(--text-dim);font-size:14px;margin-bottom:22px;}
+  .repo-feature-list li{position:relative;padding-left:18px;margin-bottom:8px;}
+  .repo-feature-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:600;}
+  .repo-links{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ---------- EXPERIENCE / SERVICE LOG ---------- */
+  .log{position:relative;padding-left:26px;}
+  .log::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--border);}
+  .log-entry{position:relative;padding-bottom:36px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-dot{position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--panel);border:2px solid var(--text-faint);}
+  .log-entry.active .log-dot{border-color:var(--green);background:var(--green);}
+  .log-entry.dev .log-dot{border-color:var(--violet);background:var(--violet);}
+  .log-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:22px 24px;}
+  .log-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;}
+  .log-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;}
+  .log-badge{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);border:1px solid var(--green);padding:2px 8px;border-radius:20px;letter-spacing:1px;}
+  .log-badge.dev{color:var(--violet);border-color:var(--violet);}
+  .log-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);margin-bottom:14px;}
+  .log-meta .divider{color:var(--text-faint);margin:0 6px;}
+  .log-list{list-style:none;color:var(--text-dim);font-size:14px;}
+  .log-list li{position:relative;padding-left:16px;margin-bottom:7px;}
+  .log-list li::before{content:"›";position:absolute;left:0;color:var(--amber);}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:640px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-card{border:1px solid var(--border);background:var(--panel);border-radius:4px;padding:20px 22px;}
+  .edu-year{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);letter-spacing:1px;margin-bottom:8px;}
+  .edu-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px;}
+  .edu-place{font-size:13px;color:var(--text-dim);margin-bottom:8px;}
+  .edu-note{font-size:12.5px;color:var(--text-faint);}
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-list{display:flex;flex-direction:column;gap:18px;max-width:420px;}
+  .lang-row{display:flex;align-items:center;gap:16px;}
+  .lang-name{font-family:'JetBrains Mono',monospace;font-size:13px;width:80px;color:var(--text-dim);}
+  .lang-bar-track{flex:1;height:6px;background:var(--panel-alt);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+  .lang-bar-fill{height:100%;background:var(--green);border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+  .lang-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);width:38px;text-align:right;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-panel{
+    border:1px solid var(--border);background:var(--panel);border-radius:6px;padding:40px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center;
+  }
+  .contact-heading{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;max-width:340px;}
+  .contact-heading span{color:var(--green);}
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:14px;}
+  .contact-links a{display:flex;align-items:center;gap:10px;color:var(--text-dim);transition:color .2s;}
+  .contact-links a:hover{color:var(--green);}
+  footer{padding:28px 0 40px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-id">ALLAM_M.ELHABIB / IT + WEB</span>
+    <span class="topbar-status"><span class="dot-live"></span>DISPONIBLE</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;">
+    <div class="scanline"></div>
+    <h1>Allam Mohamed<br>Elhabib</h1>
+    <div class="role-line">
+      <span class="tag it">Technicien Informatique</span>
+      <span class="sep">×</span>
+      <span class="tag dev">Développeur Web Full-Stack</span>
+    </div>
+    <p class="hero-desc">Technicien informatique et développeur full-stack, titulaire d'une <strong>Licence ISIL</strong> (École Supérieure de Technologie d'Essaouira). Je passe naturellement du dépannage terrain à la création d'applications web — dernier projet en date : <strong>Mogativité</strong>, une plateforme de réservation bâtie en React.js, Node.js et MariaDB.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:allammohamed907@gmail.com">Envoyer un email</a>
+      <a class="btn btn-ghost" href="https://github.com/3llam03" target="_blank" rel="noopener">github.com/3llam03</a>
+      <a class="btn btn-ghost" href="tel:+212678973586">+212 6 78 97 35 86</a>
+    </div>
+
+    <div class="uptime-strip">
+      <div class="uptime-cell">
+        <div class="uptime-label">En poste depuis</div>
+        <div class="uptime-value">2021</div>
+      </div>
+      <div class="uptime-cell">
+        <div class="uptime-label">Diplôme</div>
+        <div class="uptime-value violet">Licence ISIL</div>
+      </div>
+      <div class="uptime-cell">
+        <div class="uptime-label">Stack principal</div>
+        <div class="uptime-value accent">React / Node</div>
+      </div>
+      <div class="uptime-cell">
+        <div class="uptime-label">Zone d'intervention</div>
+        <div class="uptime-value">Maroc</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Profil</span>
+      <span class="sec-sub">SYSTEM.PROFILE</span>
+    </div>
+    <p class="profile-text">Formé sur le terrain depuis 2021 et diplômé d'une <strong>Licence ISIL</strong> en 2026, j'ai construit un profil rare : la rigueur d'un technicien habitué au dépannage en conditions réelles, combinée aux compétences d'un <strong>développeur full-stack</strong> capable de concevoir une application de A à Z. Mon Projet de Fin d'Études, <strong>Mogativité</strong>, illustre cette double casquette — une plateforme de réservation d'activités touristiques pensée, développée et sécurisée du frontend jusqu'à la base de données.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Compétences</span>
+      <span class="sec-sub">STATUS: OPERATIONAL</span>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Développement web</div>
+      <div class="chip-row">
+        <span class="chip dev">React.js</span>
+        <span class="chip dev">Node.js</span>
+        <span class="chip dev">Express.js</span>
+        <span class="chip dev">HTML5 / CSS3</span>
+        <span class="chip dev">Tailwind CSS</span>
+        <span class="chip dev">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Base de données</div>
+      <div class="chip-row">
+        <span class="chip dev">MariaDB</span>
+        <span class="chip dev">MySQL</span>
+        <span class="chip dev">SQL</span>
+        <span class="chip dev">Schémas relationnels</span>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Sécurité &amp; API</div>
+      <div class="chip-row">
+        <span class="chip dev">JWT</span>
+        <span class="chip dev">bcrypt</span>
+        <span class="chip dev">REST API</span>
+        <span class="chip dev">Helmet.js</span>
+        <span class="chip dev">CORS</span>
+        <span class="chip dev">Rate Limiting</span>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Outils dev</div>
+      <div class="chip-row">
+        <span class="chip dev">Git / GitHub</span>
+        <span class="chip dev">VS Code</span>
+        <span class="chip dev">Postman</span>
+        <span class="chip dev">npm</span>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--green);"></span>Systèmes &amp; réseaux</div>
+      <div class="chip-row">
+        <span class="chip it">Windows</span>
+        <span class="chip it">Linux (Ubuntu)</span>
+        <span class="chip it">TCP/IP</span>
+        <span class="chip it">Routeurs &amp; câblage</span>
+        <span class="chip it">AnyDesk</span>
+        <span class="chip it">TeamViewer</span>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-track-label"><span class="swatch" style="background:var(--green);"></span>Support IT</div>
+      <div class="chip-row">
+        <span class="chip it">Maintenance PC</span>
+        <span class="chip it">Dépannage matériel/logiciel</span>
+        <span class="chip it">Diagnostic</span>
+        <span class="chip it">Assistance terrain</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Projet phare</span>
+      <span class="sec-sub">FEATURED.REPO</span>
+    </div>
+    <div class="repo-card">
+      <div class="repo-titlebar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="repo-path">~/3llam03/Mogativite</span>
+      </div>
+      <div class="repo-body">
+        <div class="repo-name">Mogativité</div>
+        <p class="repo-tagline">Plateforme de réservation d'activités touristiques — Projet de Fin d'Études, Licence ISIL.</p>
+        <div class="repo-stack">
+          <span class="chip dev">React.js</span>
+          <span class="chip dev">Tailwind CSS</span>
+          <span class="chip dev">Node.js</span>
+          <span class="chip dev">Express.js</span>
+          <span class="chip dev">MariaDB</span>
+        </div>
+        <ul class="repo-feature-list">
+          <li>Authentification sécurisée avec JWT et bcrypt</li>
+          <li>Upload d'images via Multer et messagerie instantanée</li>
+          <li>Interface responsive, conçue mobile-first</li>
+          <li>Tableau de bord hôte avec statistiques et graphiques</li>
+        </ul>
+        <div class="repo-links">
+          <a class="btn btn-primary" href="https://github.com/3llam03/Mogativite" target="_blank" rel="noopener">Voir le code source</a>
+          <a class="btn btn-ghost" href="https://github.com/3llam03" target="_blank" rel="noopener">Profil GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Expérience</span>
+      <span class="sec-sub">SERVICE.LOG</span>
+    </div>
+    <div class="log">
+
+      <div class="log-entry active">
+        <span class="log-dot"></span>
+        <div class="log-card">
+          <div class="log-top">
+            <span class="log-title">Technicien Informatique</span>
+            <span class="log-badge">ACTIF</span>
+          </div>
+          <div class="log-meta">Agentis — Maroc<span class="divider">|</span>2024 – aujourd'hui</div>
+          <ul class="log-list">
+            <li>Installer, configurer et entretenir les postes informatiques et périphériques</li>
+            <li>Diagnostiquer et résoudre les incidents matériels, logiciels et réseau</li>
+            <li>Assurer la maintenance du matériel biomédical dans les cliniques et hôpitaux</li>
+            <li>Former le personnel médical et administratif à l'utilisation des équipements</li>
+            <li>Intervenir sur le terrain, en autonomie, dans plusieurs villes du Maroc</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-card">
+          <div class="log-top"><span class="log-title">Technicien Informatique — Freelance</span></div>
+          <div class="log-meta">Essaouira, Maroc<span class="divider">|</span>2022 – 2023</div>
+          <ul class="log-list">
+            <li>Assurer le support technique à distance et sur site, via AnyDesk et TeamViewer</li>
+            <li>Installer et configurer des systèmes Windows/Linux ainsi que des caméras de surveillance</li>
+            <li>Configurer des réseaux (routeurs, imprimantes, câblage) et sauvegarder les données</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-card">
+          <div class="log-top"><span class="log-title">Stagiaire Informatique — Département IT</span></div>
+          <div class="log-meta">Atlas Essaouira &amp; Spa<span class="divider">|</span>2022</div>
+          <ul class="log-list">
+            <li>Assister les utilisateurs internes et entretenir les postes et périphériques</li>
+            <li>Dépanner et résoudre les incidents IT au quotidien</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Formation</span>
+      <span class="sec-sub">CERTIFICATIONS</span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2025 — 2026</div>
+        <div class="edu-title">Licence ISIL — Ingénierie des Systèmes Informatiques et Logiciels</div>
+        <div class="edu-place">École Supérieure de Technologie — Université Cadi Ayyad, Essaouira</div>
+        <div class="edu-note">PFE : Mogativité — plateforme web full-stack de réservation</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021 — 2023</div>
+        <div class="edu-title">Technicien spécialisé en infrastructure digitale</div>
+        <div class="edu-place">OFPPT, Essaouira</div>
+        <div class="edu-note">Formation en réseaux, systèmes Linux/Windows, maintenance et support IT</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020 — 2021</div>
+        <div class="edu-title">Baccalauréat, Sciences de la Vie et de la Terre</div>
+        <div class="edu-place">Lycée Akensous, Essaouira</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Langues</span>
+      <span class="sec-sub">SIGNAL.STRENGTH</span>
+    </div>
+    <div class="lang-list">
+      <div class="lang-row">
+        <span class="lang-name">Arabe</span>
+        <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="100"></div></div>
+        <span class="lang-pct">100%</span>
+      </div>
+      <div class="lang-row">
+        <span class="lang-name">Anglais</span>
+        <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="80"></div></div>
+        <span class="lang-pct">80%</span>
+      </div>
+      <div class="lang-row">
+        <span class="lang-name">Français</span>
+        <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="65"></div></div>
+        <span class="lang-pct">65%</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-panel">
+      <div class="contact-heading">Une mission IT ou un projet web à confier ? <span>Contactez-moi.</span></div>
+      <div class="contact-links">
+        <a href="mailto:allammohamed907@gmail.com">✉ allammohamed907@gmail.com</a>
+        <a href="tel:+212678973586">☎ +212 6 78 97 35 86</a>
+        <a href="https://github.com/3llam03" target="_blank" rel="noopener">⌥ github.com/3llam03</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>ALLAM MOHAMED ELHABIB — TECHNICIEN IT &amp; DÉVELOPPEUR FULL-STACK — ESSAOUIRA, MAROC</footer>
+
+</div>
+
+<script>
+  const bars = document.querySelectorAll('.lang-bar-fill');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.width = e.target.dataset.pct + '%';
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  bars.forEach(b=>io.observe(b));
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.scanline, .dot-live').forEach(el=>el.style.animation='none');
+  }
+</script>
+
+</body>
+</html>
