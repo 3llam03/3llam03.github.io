@@ -60,6 +60,10 @@
     font-family:'JetBrains Mono',monospace;font-size:12px;
   }
   .topbar-id{color:var(--text-dim);letter-spacing:0.5px;}
+  .topbar-nav{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:11px;}
+  .topbar-nav a{color:var(--text-dim);letter-spacing:0.5px;transition:color .2s;white-space:nowrap;}
+  .topbar-nav a:hover{color:var(--green);}
+  @media(max-width:820px){.topbar-nav{display:none;}}
   .topbar-status{display:flex;align-items:center;gap:8px;color:var(--green);}
   .dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,191,140,0.6);animation:pulse 2s infinite;}
   @keyframes pulse{
@@ -83,7 +87,25 @@
     92%{opacity:1;}
     100%{top:0; opacity:0;}
   }
-  .eyebrow{
+  .hero-layout{display:flex;gap:40px;align-items:center;justify-content:space-between;}
+  @media(max-width:760px){.hero-layout{flex-direction:column-reverse;align-items:flex-start;gap:28px;}}
+  .hero-text{flex:1;min-width:0;}
+  .hero-photo{flex-shrink:0;position:relative;width:220px;}
+  @media(max-width:760px){.hero-photo{width:170px;}}
+  .hero-photo-frame{
+    width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;
+    border:1px solid var(--border);background:var(--panel);
+    box-shadow:0 0 0 1px rgba(95,191,140,0.08), 0 12px 30px rgba(0,0,0,0.35);
+  }
+  .hero-photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-photo-badge{
+    position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:6px;
+    background:var(--panel);border:1px solid var(--border);border-radius:20px;
+    padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);
+    white-space:nowrap;
+  }
+
     font-family:'JetBrains Mono',monospace;
     font-size:12px;color:var(--amber);
     letter-spacing:2px;text-transform:uppercase;
@@ -142,6 +164,9 @@
 
   /* ---------- SECTION SHELL ---------- */
   section{padding:56px 0;border-top:1px solid var(--border);}
+  section.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  section.reveal.in-view{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){section.reveal{opacity:1;transform:none;transition:none;}}
   .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;flex-wrap:wrap;}
   .sec-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);}
   .sec-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;}
@@ -150,6 +175,26 @@
   /* ---------- PROFILE ---------- */
   .profile-text{max-width:660px;color:var(--text-dim);font-size:16px;}
   .profile-text strong{color:var(--text);font-weight:500;}
+
+  /* ---------- ABOUT ---------- */
+  .about-layout{display:flex;gap:32px;align-items:flex-start;}
+  @media(max-width:700px){.about-layout{flex-direction:column;}}
+  .photo-frame{
+    flex-shrink:0;width:220px;
+    border:1px solid var(--border);background:var(--panel);border-radius:6px;overflow:hidden;
+  }
+  @media(max-width:700px){.photo-frame{width:180px;}}
+  .photo-frame-tag{
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-faint);
+    letter-spacing:1px;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--panel-alt);
+  }
+  .photo-frame img{display:block;width:100%;height:auto;}
+  .about-main{flex:1;min-width:0;}
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:640px){.about-grid{grid-template-columns:1fr;}}
+  .about-card{border:1px solid var(--border);background:var(--panel);border-radius:4px;padding:16px 18px;}
+  .about-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-faint);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+  .about-value{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--text);}
 
   /* ---------- SKILLS ---------- */
   .skill-track{margin-bottom:26px;}
@@ -189,6 +234,24 @@
   .repo-feature-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:600;}
   .repo-links{display:flex;gap:12px;flex-wrap:wrap;}
 
+  /* ---------- GITHUB LIVE GRID ---------- */
+  .gh-repo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  @media(max-width:700px){.gh-repo-grid{grid-template-columns:1fr;}}
+  .gh-loading, .gh-empty{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-faint);
+    grid-column:1/-1;padding:20px 0;
+  }
+  .gh-card{
+    border:1px solid var(--border);background:var(--panel);border-radius:4px;
+    padding:18px 20px;transition:border-color .2s, transform .15s;display:block;
+  }
+  .gh-card:hover{border-color:var(--text-dim);transform:translateY(-2px);}
+  .gh-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .gh-card-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--text);}
+  .gh-card-lang{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);flex-shrink:0;}
+  .gh-card-desc{font-size:13px;color:var(--text-dim);margin-bottom:10px;min-height:34px;}
+  .gh-card-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);display:flex;gap:14px;}
+
   /* ---------- EXPERIENCE / SERVICE LOG ---------- */
   .log{position:relative;padding-left:26px;}
   .log::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--border);}
@@ -223,7 +286,7 @@
   .lang-name{font-family:'JetBrains Mono',monospace;font-size:13px;width:80px;color:var(--text-dim);}
   .lang-bar-track{flex:1;height:6px;background:var(--panel-alt);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
   .lang-bar-fill{height:100%;background:var(--green);border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
-  .lang-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);width:38px;text-align:right;}
+  .lang-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);width:auto;min-width:80px;text-align:right;white-space:nowrap;}
 
   /* ---------- CONTACT / FOOTER ---------- */
   .contact-panel{
@@ -236,6 +299,18 @@
   .contact-links a{display:flex;align-items:center;gap:10px;color:var(--text-dim);transition:color .2s;}
   .contact-links a:hover{color:var(--green);}
   footer{padding:28px 0 40px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);}
+
+  #back-to-top{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--panel);border:1px solid var(--border);color:var(--text-dim);
+    font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .25s, transform .25s, border-color .2s, color .2s;
+  }
+  #back-to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+  #back-to-top:hover{border-color:var(--green);color:var(--green);}
 </style>
 </head>
 <body>
@@ -243,6 +318,13 @@
 <div class="topbar">
   <div class="topbar-inner">
     <span class="topbar-id">ALLAM_M.ELHABIB / IT + WEB</span>
+    <nav class="topbar-nav">
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#project">Projets</a>
+      <a href="#experience">Expérience</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <span class="topbar-status"><span class="dot-live"></span>DISPONIBLE</span>
   </div>
 </div>
@@ -251,17 +333,28 @@
 
   <section class="hero" style="border-top:none;">
     <div class="scanline"></div>
-    <h1>Allam Mohamed<br>Elhabib</h1>
-    <div class="role-line">
-      <span class="tag it">Technicien Informatique</span>
-      <span class="sep">×</span>
-      <span class="tag dev">Développeur Web Full-Stack</span>
-    </div>
-    <p class="hero-desc">Technicien informatique et développeur full-stack, titulaire d'une <strong>Licence ISIL</strong> (École Supérieure de Technologie d'Essaouira). Je passe naturellement du dépannage terrain à la création d'applications web — dernier projet en date : <strong>Mogativité</strong>, une plateforme de réservation bâtie en React.js, Node.js et MariaDB.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:allammohamed907@gmail.com">Envoyer un email</a>
-      <a class="btn btn-ghost" href="https://github.com/3llam03" target="_blank" rel="noopener">github.com/3llam03</a>
-      <a class="btn btn-ghost" href="tel:+212678973586">+212 6 78 97 35 86</a>
+    <div class="hero-layout">
+      <div class="hero-text">
+        <h1>Allam Mohamed<br>Elhabib</h1>
+        <div class="role-line">
+          <span class="tag it">Technicien Informatique</span>
+          <span class="sep">×</span>
+          <span class="tag dev">Développeur Web Full-Stack</span>
+        </div>
+        <p class="hero-desc">Technicien informatique et développeur full-stack, titulaire d'une <strong>Licence ISIL</strong> (École Supérieure de Technologie d'Essaouira). Je passe naturellement du dépannage terrain à la création d'applications web — dernier projet en date : <strong>Mogativité</strong>, une plateforme de réservation bâtie en React.js, Node.js et MariaDB.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:allammohamed907@gmail.com">Envoyer un email</a>
+          <a class="btn btn-ghost" href="CV_Allam_Mohamed_Elhabib.pdf" target="_blank" rel="noopener">↓ Télécharger mon CV</a>
+          <a class="btn btn-ghost" href="https://github.com/3llam03" target="_blank" rel="noopener">github.com/3llam03</a>
+          <a class="btn btn-ghost" href="tel:+212678973586">+212 6 78 97 35 86</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-photo-frame">
+          <img src="profile.jpg" alt="Allam Mohamed Elhabib" loading="eager">
+        </div>
+        <div class="hero-photo-badge"><span class="dot-live"></span>DISPONIBLE</div>
+      </div>
     </div>
 
     <div class="uptime-strip">
@@ -284,7 +377,7 @@
     </div>
   </section>
 
-  <section id="profile">
+  <section id="profile" class="reveal">
     <div class="sec-head">
       <span class="sec-num">01</span>
       <span class="sec-title">Profil</span>
@@ -293,54 +386,44 @@
     <p class="profile-text">Formé sur le terrain depuis 2021 et diplômé d'une <strong>Licence ISIL</strong> en 2026, j'ai construit un profil rare : la rigueur d'un technicien habitué au dépannage en conditions réelles, combinée aux compétences d'un <strong>développeur full-stack</strong> capable de concevoir une application de A à Z. Mon Projet de Fin d'Études, <strong>Mogativité</strong>, illustre cette double casquette — une plateforme de réservation d'activités touristiques pensée, développée et sécurisée du frontend jusqu'à la base de données.</p>
   </section>
 
-  <section id="skills">
+  <section id="about" class="reveal">
     <div class="sec-head">
       <span class="sec-num">02</span>
+      <span class="sec-title">À propos</span>
+      <span class="sec-sub">WHOAMI</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-label">Basé à</div>
+        <div class="about-value">Essaouira, Maroc</div>
+      </div>
+      <div class="about-card">
+        <div class="about-label">Disponibilité</div>
+        <div class="about-value">Missions IT &amp; projets web</div>
+      </div>
+      <div class="about-card">
+        <div class="about-label">Mode de travail</div>
+        <div class="about-value">Sur site ou à distance</div>
+      </div>
+    </div>
+    <p class="profile-text" style="margin-top:20px;">Curieux et autonome, j'aime comprendre un problème jusqu'au bout — que ce soit une panne réseau sur le terrain ou un bug dans une API. Cette double pratique, technicien et développeur, me permet de parler aussi bien à un utilisateur en difficulté qu'à une équipe technique.</p>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
       <span class="sec-title">Compétences</span>
       <span class="sec-sub">STATUS: OPERATIONAL</span>
     </div>
 
     <div class="skill-track">
-      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Développement web</div>
+      <div class="skill-track-label"><span class="swatch" style="background:var(--green);"></span>Support &amp; diagnostic</div>
       <div class="chip-row">
-        <span class="chip dev">React.js</span>
-        <span class="chip dev">Node.js</span>
-        <span class="chip dev">Express.js</span>
-        <span class="chip dev">HTML5 / CSS3</span>
-        <span class="chip dev">Tailwind CSS</span>
-        <span class="chip dev">JavaScript</span>
-      </div>
-    </div>
-
-    <div class="skill-track">
-      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Base de données</div>
-      <div class="chip-row">
-        <span class="chip dev">MariaDB</span>
-        <span class="chip dev">MySQL</span>
-        <span class="chip dev">SQL</span>
-        <span class="chip dev">Schémas relationnels</span>
-      </div>
-    </div>
-
-    <div class="skill-track">
-      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Sécurité &amp; API</div>
-      <div class="chip-row">
-        <span class="chip dev">JWT</span>
-        <span class="chip dev">bcrypt</span>
-        <span class="chip dev">REST API</span>
-        <span class="chip dev">Helmet.js</span>
-        <span class="chip dev">CORS</span>
-        <span class="chip dev">Rate Limiting</span>
-      </div>
-    </div>
-
-    <div class="skill-track">
-      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Outils dev</div>
-      <div class="chip-row">
-        <span class="chip dev">Git / GitHub</span>
-        <span class="chip dev">VS Code</span>
-        <span class="chip dev">Postman</span>
-        <span class="chip dev">npm</span>
+        <span class="chip it">Support technique</span>
+        <span class="chip it">Dépannage IT</span>
+        <span class="chip it">Maintenance PC</span>
+        <span class="chip it">Diagnostic matériel</span>
+        <span class="chip it">Assistance terrain</span>
       </div>
     </div>
 
@@ -349,6 +432,7 @@
       <div class="chip-row">
         <span class="chip it">Windows</span>
         <span class="chip it">Linux (Ubuntu)</span>
+        <span class="chip it">Réseaux informatiques</span>
         <span class="chip it">TCP/IP</span>
         <span class="chip it">Routeurs &amp; câblage</span>
         <span class="chip it">AnyDesk</span>
@@ -357,19 +441,18 @@
     </div>
 
     <div class="skill-track">
-      <div class="skill-track-label"><span class="swatch" style="background:var(--green);"></span>Support IT</div>
+      <div class="skill-track-label"><span class="swatch" style="background:var(--violet);"></span>Développement</div>
       <div class="chip-row">
-        <span class="chip it">Maintenance PC</span>
-        <span class="chip it">Dépannage matériel/logiciel</span>
-        <span class="chip it">Diagnostic</span>
-        <span class="chip it">Assistance terrain</span>
+        <span class="chip dev">React.js / Node.js</span>
+        <span class="chip dev">MariaDB / SQL</span>
+        <span class="chip dev">Git &amp; GitHub</span>
       </div>
     </div>
   </section>
 
-  <section id="project">
+  <section id="project" class="reveal">
     <div class="sec-head">
-      <span class="sec-num">03</span>
+      <span class="sec-num">04</span>
       <span class="sec-title">Projet phare</span>
       <span class="sec-sub">FEATURED.REPO</span>
     </div>
@@ -402,9 +485,20 @@
     </div>
   </section>
 
-  <section id="experience">
+  <section id="github-live" class="reveal">
     <div class="sec-head">
-      <span class="sec-num">04</span>
+      <span class="sec-num">05</span>
+      <span class="sec-title">Autres projets</span>
+      <span class="sec-sub" id="gh-stats">GITHUB.LIVE</span>
+    </div>
+    <div id="gh-repo-grid" class="gh-repo-grid">
+      <div class="gh-loading">Chargement des dépôts GitHub…</div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
       <span class="sec-title">Expérience</span>
       <span class="sec-sub">SERVICE.LOG</span>
     </div>
@@ -456,9 +550,9 @@
     </div>
   </section>
 
-  <section id="education">
+  <section id="education" class="reveal">
     <div class="sec-head">
-      <span class="sec-num">05</span>
+      <span class="sec-num">07</span>
       <span class="sec-title">Formation</span>
       <span class="sec-sub">CERTIFICATIONS</span>
     </div>
@@ -483,9 +577,9 @@
     </div>
   </section>
 
-  <section id="languages">
+  <section id="languages" class="reveal">
     <div class="sec-head">
-      <span class="sec-num">06</span>
+      <span class="sec-num">08</span>
       <span class="sec-title">Langues</span>
       <span class="sec-sub">SIGNAL.STRENGTH</span>
     </div>
@@ -493,22 +587,22 @@
       <div class="lang-row">
         <span class="lang-name">Arabe</span>
         <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="100"></div></div>
-        <span class="lang-pct">100%</span>
+        <span class="lang-pct">Natif</span>
       </div>
       <div class="lang-row">
         <span class="lang-name">Anglais</span>
         <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="80"></div></div>
-        <span class="lang-pct">80%</span>
+        <span class="lang-pct">Intermédiaire</span>
       </div>
       <div class="lang-row">
         <span class="lang-name">Français</span>
         <div class="lang-bar-track"><div class="lang-bar-fill" data-pct="65"></div></div>
-        <span class="lang-pct">65%</span>
+        <span class="lang-pct">Intermédiaire</span>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="reveal">
     <div class="contact-panel">
       <div class="contact-heading">Une mission IT ou un projet web à confier ? <span>Contactez-moi.</span></div>
       <div class="contact-links">
@@ -523,7 +617,56 @@
 
 </div>
 
+<button id="back-to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
 <script>
+  // Fetch live GitHub repos + stats for 3llam03
+  (async function loadGithub(){
+    const grid = document.getElementById('gh-repo-grid');
+    const statsLabel = document.getElementById('gh-stats');
+    const EXCLUDE = ['3llam03.github.io', 'mogativite']; // already featured / not a project to show
+    try{
+      const [userRes, reposRes] = await Promise.all([
+        fetch('https://api.github.com/users/3llam03'),
+        fetch('https://api.github.com/users/3llam03/repos?sort=updated&per_page=100')
+      ]);
+      if(!userRes.ok || !reposRes.ok) throw new Error('API error');
+      const user = await userRes.json();
+      const repos = await reposRes.json();
+
+      if(statsLabel){
+        statsLabel.textContent = `${user.public_repos} DÉPÔTS · ${user.followers} FOLLOWERS`;
+      }
+
+      const filtered = repos
+        .filter(r => !r.fork && !EXCLUDE.includes(r.name.toLowerCase()))
+        .sort((a,b) => new Date(b.updated_at) - new Date(a.updated_at))
+        .slice(0, 6);
+
+      if(filtered.length === 0){
+        grid.innerHTML = '<div class="gh-empty">Aucun autre dépôt public pour le moment — retrouvez tout sur <a href="https://github.com/3llam03" target="_blank" rel="noopener" style="color:var(--green);">github.com/3llam03</a>.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => `
+        <a class="gh-card" href="${r.html_url}" target="_blank" rel="noopener">
+          <div class="gh-card-top">
+            <span class="gh-card-name">${r.name}</span>
+            ${r.language ? `<span class="gh-card-lang">${r.language}</span>` : ''}
+          </div>
+          <div class="gh-card-desc">${r.description ? r.description : 'Pas de description fournie.'}</div>
+          <div class="gh-card-meta">
+            <span>★ ${r.stargazers_count}</span>
+            <span>⑂ ${r.forks_count}</span>
+            <span>Màj ${new Date(r.updated_at).toLocaleDateString('fr-FR', {month:'short', year:'numeric'})}</span>
+          </div>
+        </a>
+      `).join('');
+    }catch(err){
+      grid.innerHTML = '<div class="gh-empty">Impossible de charger les dépôts en direct. Retrouvez-les sur <a href="https://github.com/3llam03" target="_blank" rel="noopener" style="color:var(--green);">github.com/3llam03</a>.</div>';
+    }
+  })();
+
   const bars = document.querySelectorAll('.lang-bar-fill');
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
@@ -538,6 +681,27 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.querySelectorAll('.scanline, .dot-live').forEach(el=>el.style.animation='none');
   }
+
+  // Scroll-reveal sections
+  const revealIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        revealIo.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('section.reveal').forEach(s=>revealIo.observe(s));
+
+  // Back-to-top button
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 500){ backToTop.classList.add('visible'); }
+    else { backToTop.classList.remove('visible'); }
+  });
+  backToTop.addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
 </script>
 
 </body>
