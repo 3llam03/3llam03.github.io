@@ -318,13 +318,31 @@
   }
   #back-to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
   #back-to-top:hover{border-color:var(--green);color:var(--green);}
+
+  /* ---------- CURSOR GLOW ---------- */
+  #cursor-glow{
+    position:fixed; top:0; left:0; z-index:5; pointer-events:none;
+    width:22px; height:22px; border-radius:50%;
+    background:radial-gradient(circle, rgba(95,191,140,0.9), rgba(232,163,61,0.35) 55%, transparent 75%);
+    box-shadow:0 0 22px 6px rgba(95,191,140,0.3);
+    transform:translate(-50%,-50%);
+    opacity:0; transition:opacity .3s ease;
+    will-change:transform;
+  }
+  #cursor-glow.visible{opacity:1;}
+  #cursor-glow .ring{
+    position:absolute; inset:-9px; border-radius:50%;
+    border:1px solid rgba(232,163,61,0.5);
+  }
+  @media(max-width:900px){#cursor-glow{display:none;}}
+  @media (prefers-reduced-motion: reduce){#cursor-glow{display:none;}}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="topbar-inner">
-    <span class="topbar-id">ALLAM_M.ELHABIB / IT + Dev</span>
+    <span class="topbar-id">ALLAM_M.ELHABIB / IT + WEB</span>
     <nav class="topbar-nav">
       <a href="#about">À propos</a>
       <a href="#skills">Compétences</a>
@@ -643,6 +661,8 @@
 
 <button id="back-to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
 
+<div id="cursor-glow"><div class="ring"></div></div>
+
 <script>
   (async function loadGithub(){
     const grid = document.getElementById('gh-repo-grid');
@@ -723,6 +743,30 @@
   backToTop.addEventListener('click', ()=>{
     window.scrollTo({top:0, behavior:'smooth'});
   });
+
+  // Cursor-following ambient glow (desktop only, respects reduced motion)
+  (function cursorGlow(){
+    if(window.matchMedia('(max-width:900px)').matches) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const glow = document.getElementById('cursor-glow');
+    let targetX = 0, targetY = 0, curX = 0, curY = 0, active = false;
+
+    window.addEventListener('mousemove', (e)=>{
+      targetX = e.clientX; targetY = e.clientY;
+      if(!active){ active = true; glow.classList.add('visible'); }
+    });
+    window.addEventListener('mouseleave', ()=>{
+      active = false; glow.classList.remove('visible');
+    });
+
+    function raf(){
+      curX += (targetX - curX) * 0.15;
+      curY += (targetY - curY) * 0.15;
+      glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%,-50%)`;
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  })();
 </script>
 
 </body>
